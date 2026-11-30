@@ -2,15 +2,21 @@ using UnityEngine;
 
 public class Rotar : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [Tooltip("Sensibilidad de la rotaciÃ³n")]
+    public float velocidadRotacion = 0.3f;
 
-    // Update is called once per frame
     void Update()
     {
-        
+        // Solo rota si hay exactamente 1 dedo en pantalla
+        if (Input.touchCount == 1)
+        {
+            Touch toque = Input.GetTouch(0);
+
+            if (toque.phase == TouchPhase.Moved)
+            {
+                float rotacionY = -toque.deltaPosition.x * velocidadRotacion;
+                transform.Rotate(0f, rotacionY, 0f, Space.Self);
+            }
+        }
     }
 }

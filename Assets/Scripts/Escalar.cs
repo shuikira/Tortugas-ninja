@@ -1,16 +1,42 @@
 using UnityEngine;
 
-public class Escaler : MonoBehaviour
+public class Escalar : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public float escalaMinima = 0.2f;
+    public float escalaMaxima = 3.0f;
 
-    // Update is called once per frame
+    private float distanciaInicial;
+    private Vector3 escalaInicial;
+
     void Update()
     {
-        
+        if (Input.touchCount == 2)
+        {
+            Touch toque0 = Input.GetTouch(0);
+            Touch toque1 = Input.GetTouch(1);
+
+            // Guardamos la referencia al apoyar el segundo dedo
+            if (toque0.phase == TouchPhase.Began || toque1.phase == TouchPhase.Began)
+            {
+                distanciaInicial = Vector2.Distance(toque0.position, toque1.position);
+                escalaInicial = transform.localScale;
+            }
+            else if (toque0.phase == TouchPhase.Moved || toque1.phase == TouchPhase.Moved)
+            {
+                float distanciaActual = Vector2.Distance(toque0.position, toque1.position);
+
+                if (Mathf.Approximately(distanciaInicial, 0f)) return;
+
+                float factor = distanciaActual / distanciaInicial;
+                Vector3 nuevaEscala = escalaInicial * factor;
+
+                // Aplicamos los lÃmites a los tres ejes
+                nuevaEscala.x = Mathf.Clamp(nuevaEscala.x, escalaMinima, escalaMaxima);
+                nuevaEscala.y = Mathf.Clamp(nuevaEscala.y, escalaMinima, escalaMaxima);
+                nuevaEscala.z = Mathf.Clamp(nuevaEscala.z, escalaMinima, escalaMaxima);
+
+                transform.localScale = nuevaEscala;
+            }
+        }
     }
 }
