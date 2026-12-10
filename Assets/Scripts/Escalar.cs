@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Escalar : MonoBehaviour
 {
@@ -15,6 +16,12 @@ public class Escalar : MonoBehaviour
             Touch toque0 = Input.GetTouch(0);
             Touch toque1 = Input.GetTouch(1);
 
+            // Ignora el pellizco si alguno de los dedos está sobre el botón o el panel
+            if (EventSystem.current != null &&
+                (EventSystem.current.IsPointerOverGameObject(toque0.fingerId) ||
+                 EventSystem.current.IsPointerOverGameObject(toque1.fingerId)))
+                return;
+
             // Guardamos la referencia al apoyar el segundo dedo
             if (toque0.phase == TouchPhase.Began || toque1.phase == TouchPhase.Began)
             {
@@ -30,7 +37,7 @@ public class Escalar : MonoBehaviour
                 float factor = distanciaActual / distanciaInicial;
                 Vector3 nuevaEscala = escalaInicial * factor;
 
-                // Aplicamos los lÃmites a los tres ejes
+                // Aplicamos los límites a los tres ejes
                 nuevaEscala.x = Mathf.Clamp(nuevaEscala.x, escalaMinima, escalaMaxima);
                 nuevaEscala.y = Mathf.Clamp(nuevaEscala.y, escalaMinima, escalaMaxima);
                 nuevaEscala.z = Mathf.Clamp(nuevaEscala.z, escalaMinima, escalaMaxima);
