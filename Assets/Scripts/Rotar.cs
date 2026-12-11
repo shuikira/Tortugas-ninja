@@ -1,24 +1,32 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.EnhancedTouch;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class Rotar : MonoBehaviour
 {
     public float velocidadRotacion = 0.3f;
 
+    void OnEnable()
+    {
+        EnhancedTouchSupport.Enable();
+    }
+
     void Update()
     {
-        if (Input.touchCount == 1)
+        if (Touch.activeTouches.Count == 1)
         {
-            Touch toque = Input.GetTouch(0);
+            Touch toque = Touch.activeTouches[0];
 
-            // Ignora el toque si el dedo está sobre un botón o panel del Canvas
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(toque.fingerId))
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(toque.touchId))
                 return;
 
             if (toque.phase == TouchPhase.Moved)
             {
-                float rotacionY = -toque.deltaPosition.x * velocidadRotacion;
-                transform.Rotate(0f, rotacionY, 0f, Space.Self);
+                float rotacion = -toque.delta.x * velocidadRotacion;
+                Vector3 ejeVertical = transform.parent != null ? transform.parent.up : Vector3.up;
+                transform.Rotate(ejeVertical, rotacion, Space.World);
             }
         }
     }

@@ -131,29 +131,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: angel_chungo
       objectReference: {fileID: 0}
+    - target: {fileID: -6689036041284674117, guid: 97118e79b459fff44907af0480f455f1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 97118e79b459fff44907af0480f455f1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.46083
+      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 97118e79b459fff44907af0480f455f1, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.46083
+      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 97118e79b459fff44907af0480f455f1, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.46083
+      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 97118e79b459fff44907af0480f455f1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 97118e79b459fff44907af0480f455f1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.58
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 97118e79b459fff44907af0480f455f1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.83
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 97118e79b459fff44907af0480f455f1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -216,8 +220,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 019361ae1fc5f0843a29b35a05e05c35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Escalar
-  escalaMinima: 0.2
-  escalaMaxima: 3
+  multiplicadorMinimo: 0.3
+  multiplicadorMaximo: 2.5
 --- !u!114 &52871571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264,6 +268,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GestorInfoAR
   botonInfo: {fileID: 338861711}
+  textoBoton: {fileID: 0}
   panelInfo: {fileID: 218859612}
   textoTitulo: {fileID: 1468493123}
   textoDescripcion: {fileID: 1281059804}
@@ -279,8 +284,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 338861712}
   - {fileID: 218859615}
+  - {fileID: 338861712}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -317,12 +322,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1080, y: 1920}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -360,8 +365,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 1651963247}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: bd083cb2f6f802044bac60e0d69fb2d4, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bd083cb2f6f802044bac60e0d69fb2d4, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bd083cb2f6f802044bac60e0d69fb2d4, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bd083cb2f6f802044bac60e0d69fb2d4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.84351
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bd083cb2f6f802044bac60e0d69fb2d4, type: 3}
       propertyPath: m_LocalPosition.y
@@ -369,7 +386,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bd083cb2f6f802044bac60e0d69fb2d4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.72298
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bd083cb2f6f802044bac60e0d69fb2d4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -436,8 +453,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 019361ae1fc5f0843a29b35a05e05c35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Escalar
-  escalaMinima: 0.2
-  escalaMaxima: 3
+  multiplicadorMinimo: 0.3
+  multiplicadorMaximo: 2.5
 --- !u!114 &75889165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -502,7 +519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886328de6a5c14cbb85854fdf1a5085b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: VuforiaScripts::DefaultObserverEventHandler
-  StatusFilter: 1
+  StatusFilter: 0
   UsePoseSmoothing: 0
   AnimationCurve:
     serializedVersion: 2
@@ -632,8 +649,20 @@ PrefabInstance:
       value: piramide
       objectReference: {fileID: 0}
     - target: {fileID: 4486451357639640636, guid: f85bbf66f7800d641b00c133b3c21959, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486451357639640636, guid: f85bbf66f7800d641b00c133b3c21959, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486451357639640636, guid: f85bbf66f7800d641b00c133b3c21959, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486451357639640636, guid: f85bbf66f7800d641b00c133b3c21959, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.79591
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4486451357639640636, guid: f85bbf66f7800d641b00c133b3c21959, type: 3}
       propertyPath: m_LocalPosition.y
@@ -641,7 +670,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4486451357639640636, guid: f85bbf66f7800d641b00c133b3c21959, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.88982
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4486451357639640636, guid: f85bbf66f7800d641b00c133b3c21959, type: 3}
       propertyPath: m_LocalRotation.w
@@ -704,8 +733,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 019361ae1fc5f0843a29b35a05e05c35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Escalar
-  escalaMinima: 0.2
-  escalaMaxima: 3
+  multiplicadorMinimo: 0.3
+  multiplicadorMaximo: 2.5
 --- !u!114 &103124560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -816,7 +845,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.78431374}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -860,7 +889,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -120, y: -500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &283741577
 GameObject:
@@ -898,7 +927,7 @@ MonoBehaviour:
   descripcion: "Modelo arquitect\xF3nico inspirado en los grandes santuarios de la
     Antigua Grecia, como el Parten\xF3n. Destaca por su basamento escalonado, la
     columnata perimetral y el front\xF3n triangular de la fachada."
-  gestorInfo: {fileID: 0}
+  gestorInfo: {fileID: 65942322}
 --- !u!114 &283741579
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -930,7 +959,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886328de6a5c14cbb85854fdf1a5085b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: VuforiaScripts::DefaultObserverEventHandler
-  StatusFilter: 1
+  StatusFilter: 0
   UsePoseSmoothing: 0
   AnimationCurve:
     serializedVersion: 2
@@ -1055,7 +1084,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 338861711}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1063,10 +1092,10 @@ RectTransform:
   - {fileID: 973922452}
   m_Father: {fileID: 65942323}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 120}
+  m_SizeDelta: {x: 320, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &338861713
 MonoBehaviour:
@@ -1325,7 +1354,7 @@ MonoBehaviour:
   descripcion: "Maqueta del Anfiteatro Flavio, cumbre de la ingenier\xEDa y la arquitectura
     de la Antigua Roma. Permite observar sus distintos niveles de arquer\xEDas, el
     grader\xEDo y el entramado subterr\xE1neo del hipogeo bajo la arena."
-  gestorInfo: {fileID: 0}
+  gestorInfo: {fileID: 65942322}
 --- !u!114 &427336391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1357,7 +1386,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886328de6a5c14cbb85854fdf1a5085b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: VuforiaScripts::DefaultObserverEventHandler
-  StatusFilter: 1
+  StatusFilter: 0
   UsePoseSmoothing: 0
   AnimationCurve:
     serializedVersion: 2
@@ -1470,19 +1499,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6894942737749156741, guid: c8c0db06855eec345b1505c2624ecca5, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.05
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: -6894942737749156741, guid: c8c0db06855eec345b1505c2624ecca5, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.05
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: -6894942737749156741, guid: c8c0db06855eec345b1505c2624ecca5, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.05
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: -6894942737749156741, guid: c8c0db06855eec345b1505c2624ecca5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.96508
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -6894942737749156741, guid: c8c0db06855eec345b1505c2624ecca5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1490,7 +1519,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6894942737749156741, guid: c8c0db06855eec345b1505c2624ecca5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.90022
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -6894942737749156741, guid: c8c0db06855eec345b1505c2624ecca5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1553,8 +1582,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 019361ae1fc5f0843a29b35a05e05c35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Escalar
-  escalaMinima: 0.2
-  escalaMaxima: 3
+  multiplicadorMinimo: 0.3
+  multiplicadorMaximo: 2.5
 --- !u!114 &444244749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1619,7 +1648,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886328de6a5c14cbb85854fdf1a5085b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: VuforiaScripts::DefaultObserverEventHandler
-  StatusFilter: 1
+  StatusFilter: 0
   UsePoseSmoothing: 0
   AnimationCurve:
     serializedVersion: 2
@@ -1744,6 +1773,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 102648293}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 2093d2def401923438479bd03846d6b0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2093d2def401923438479bd03846d6b0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2093d2def401923438479bd03846d6b0, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2093d2def401923438479bd03846d6b0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -1832,8 +1873,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 019361ae1fc5f0843a29b35a05e05c35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Escalar
-  escalaMinima: 0.2
-  escalaMaxima: 3
+  multiplicadorMinimo: 0.3
+  multiplicadorMaximo: 2.5
 --- !u!114 &659840307
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1855,6 +1896,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 283741582}
     m_Modifications:
+    - target: {fileID: -3970243614316841892, guid: 443e9458e35e2ef4aaa728c41cfdeca8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: -3970243614316841892, guid: 443e9458e35e2ef4aaa728c41cfdeca8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: -3970243614316841892, guid: 443e9458e35e2ef4aaa728c41cfdeca8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.15
+      objectReference: {fileID: 0}
     - target: {fileID: -3970243614316841892, guid: 443e9458e35e2ef4aaa728c41cfdeca8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1932,8 +1985,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 019361ae1fc5f0843a29b35a05e05c35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Escalar
-  escalaMinima: 0.2
-  escalaMaxima: 3
+  multiplicadorMinimo: 0.3
+  multiplicadorMaximo: 2.5
 --- !u!114 &769358135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2032,7 +2085,7 @@ MonoBehaviour:
   descripcion: "Figura escult\xF3rica de inspiraci\xF3n cl\xE1sica reinterpretada
     con est\xE9tica low-poly. Sus caras geom\xE9tricas simplifican la anatom\xEDa
     y el ropaje para resaltar los vol\xFAmenes mediante luces y sombras."
-  gestorInfo: {fileID: 0}
+  gestorInfo: {fileID: 65942322}
 --- !u!114 &864360522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2064,7 +2117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886328de6a5c14cbb85854fdf1a5085b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: VuforiaScripts::DefaultObserverEventHandler
-  StatusFilter: 1
+  StatusFilter: 0
   UsePoseSmoothing: 0
   AnimationCurve:
     serializedVersion: 2
@@ -2385,7 +2438,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: VerInfo
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2412,13 +2465,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 42
+  m_fontSizeBase: 42
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
   m_fontSizeMax: 0
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -2475,27 +2528,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalScale.x
-      value: 76.134995
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalScale.y
-      value: 76.13499
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalScale.z
-      value: 76.13499
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.9458
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.05
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.84
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2503,19 +2556,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071067
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -1.5285417e-23
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -1.5700927e-16
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 25f9675116f624445bc6c2a2419fbb72, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -2562,8 +2615,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 019361ae1fc5f0843a29b35a05e05c35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Escalar
-  escalaMinima: 0.2
-  escalaMaxima: 3
+  multiplicadorMinimo: 0.3
+  multiplicadorMaximo: 2.5
 --- !u!114 &1061745078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2586,8 +2639,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 864360525}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 3dfb49b9f9a4a8d4ba382439880b84ab, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3dfb49b9f9a4a8d4ba382439880b84ab, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3dfb49b9f9a4a8d4ba382439880b84ab, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 3dfb49b9f9a4a8d4ba382439880b84ab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.96508
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfb49b9f9a4a8d4ba382439880b84ab, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2595,7 +2660,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfb49b9f9a4a8d4ba382439880b84ab, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.90022
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfb49b9f9a4a8d4ba382439880b84ab, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2662,8 +2727,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 019361ae1fc5f0843a29b35a05e05c35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Escalar
-  escalaMinima: 0.2
-  escalaMaxima: 3
+  multiplicadorMinimo: 0.3
+  multiplicadorMaximo: 2.5
 --- !u!114 &1103578723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2713,7 +2778,7 @@ MonoBehaviour:
   descripcion: "Monumento funerario del Antiguo Egipto construido como tumba real
     para los faraones. Esta versi\xF3n estilizada destaca su geometr\xEDa piramidal
     y el p\xF3rtico monumental de acceso al interior."
-  gestorInfo: {fileID: 0}
+  gestorInfo: {fileID: 65942322}
 --- !u!114 &1164049900
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2745,7 +2810,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886328de6a5c14cbb85854fdf1a5085b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: VuforiaScripts::DefaultObserverEventHandler
-  StatusFilter: 1
+  StatusFilter: 0
   UsePoseSmoothing: 0
   AnimationCurve:
     serializedVersion: 2
@@ -2882,7 +2947,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: TextoDescripcion
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2909,14 +2974,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 38
+  m_fontSizeBase: 38
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 16
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -2976,10 +3041,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 218859615}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -268.07028, y: -96.92432}
-  m_SizeDelta: {x: 477.8594, y: 261.8486}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -96.92432}
+  m_SizeDelta: {x: -80, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1351531034
 GameObject:
@@ -3032,7 +3097,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886328de6a5c14cbb85854fdf1a5085b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: VuforiaScripts::DefaultObserverEventHandler
-  StatusFilter: 1
+  StatusFilter: 0
   UsePoseSmoothing: 0
   AnimationCurve:
     serializedVersion: 2
@@ -3180,10 +3245,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 218859615}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -268.0703, y: 183}
-  m_SizeDelta: {x: 477.86, y: 50}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 183}
+  m_SizeDelta: {x: -80, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1468493122
 CanvasRenderer:
@@ -3213,7 +3278,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: TextoTitulo
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3240,13 +3305,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -3321,7 +3386,7 @@ MonoBehaviour:
   descripcion: "Parodia contempor\xE1nea que combina la solemnidad del retrato escult\xF3rico
     cl\xE1sico con uno de los personajes m\xE1s ic\xF3nicos de la animaci\xF3n moderna,
     recreado con un marcado estilo poligonal."
-  gestorInfo: {fileID: 0}
+  gestorInfo: {fileID: 65942322}
 --- !u!114 &1651963244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3353,7 +3418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886328de6a5c14cbb85854fdf1a5085b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: VuforiaScripts::DefaultObserverEventHandler
-  StatusFilter: 1
+  StatusFilter: 0
   UsePoseSmoothing: 0
   AnimationCurve:
     serializedVersion: 2
@@ -3503,7 +3568,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886328de6a5c14cbb85854fdf1a5085b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: VuforiaScripts::DefaultObserverEventHandler
-  StatusFilter: 1
+  StatusFilter: 0
   UsePoseSmoothing: 0
   AnimationCurve:
     serializedVersion: 2
@@ -3629,31 +3694,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3008.1772
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalScale.y
-      value: 3008.177
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalScale.z
-      value: 3008.177
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.25
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.81
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.44
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071067
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalRotation.x
@@ -3661,15 +3726,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2e9ad8960af26aa4fa9a30a8d46bf0e3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -3720,8 +3785,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 019361ae1fc5f0843a29b35a05e05c35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Escalar
-  escalaMinima: 0.2
-  escalaMaxima: 3
+  multiplicadorMinimo: 0.3
+  multiplicadorMaximo: 2.5
 --- !u!114 &2050765484
 MonoBehaviour:
   m_ObjectHideFlags: 0

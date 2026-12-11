@@ -11,17 +11,15 @@ public class InfoModelo : MonoBehaviour
     [Header("Referencia al Canvas")]
     public GestorInfoAR gestorInfo;
 
-    // Conectar al evento OnTargetFound() de Vuforia
     public void AlEncontrarTarget()
     {
         if (gestorInfo != null)
-            gestorInfo.MostrarBoton(titulo, descripcion);
+            gestorInfo.MostrarBoton(this, titulo, descripcion);
     }
 
-    // Conectar al evento OnTargetLost() de Vuforia
     public void AlPerderTarget()
     {
         if (gestorInfo != null)
-            gestorInfo.OcultarTodo();
+            gestorInfo.OcultarTodo(this);
     }
 }

@@ -1,49 +1,68 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.EnhancedTouch;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class Escalar : MonoBehaviour
 {
-    public float escalaMinima = 0.2f;
-    public float escalaMaxima = 3.0f;
+    [Tooltip("0.3 = puede encoger hasta un 30% de su tamaño original")]
+    public float multiplicadorMinimo = 0.3f;
 
+    [Tooltip("2.5 = puede crecer hasta 2.5 veces su tamaño original")]
+    public float multiplicadorMaximo = 2.5f;
+
+    private Vector3 escalaOriginal;
     private float distanciaInicial;
-    private Vector3 escalaInicial;
+    private Vector3 escalaAlEmpezarGesto;
+    private bool escalando;
+
+    void OnEnable()
+    {
+        EnhancedTouchSupport.Enable();
+    }
+
+    void Start()
+    {
+        escalaOriginal = transform.localScale;
+    }
 
     void Update()
     {
-        if (Input.touchCount == 2)
+        if (Touch.activeTouches.Count == 2)
         {
-            Touch toque0 = Input.GetTouch(0);
-            Touch toque1 = Input.GetTouch(1);
+            Touch toque0 = Touch.activeTouches[0];
+            Touch toque1 = Touch.activeTouches[1];
 
-            // Ignora el pellizco si alguno de los dedos está sobre el botón o el panel
             if (EventSystem.current != null &&
-                (EventSystem.current.IsPointerOverGameObject(toque0.fingerId) ||
-                 EventSystem.current.IsPointerOverGameObject(toque1.fingerId)))
+                (EventSystem.current.IsPointerOverGameObject(toque0.touchId) ||
+                 EventSystem.current.IsPointerOverGameObject(toque1.touchId)))
                 return;
 
-            // Guardamos la referencia al apoyar el segundo dedo
-            if (toque0.phase == TouchPhase.Began || toque1.phase == TouchPhase.Began)
+            if (!escalando || toque0.phase == TouchPhase.Began || toque1.phase == TouchPhase.Began)
             {
-                distanciaInicial = Vector2.Distance(toque0.position, toque1.position);
-                escalaInicial = transform.localScale;
+                distanciaInicial = Vector2.Distance(toque0.screenPosition, toque1.screenPosition);
+                escalaAlEmpezarGesto = transform.localScale;
+                escalando = true;
             }
             else if (toque0.phase == TouchPhase.Moved || toque1.phase == TouchPhase.Moved)
             {
-                float distanciaActual = Vector2.Distance(toque0.position, toque1.position);
-
-                if (Mathf.Approximately(distanciaInicial, 0f)) return;
+                float distanciaActual = Vector2.Distance(toque0.screenPosition, toque1.screenPosition);
+                if (Mathf.Approximately(distanciaInicial, 0f) || Mathf.Approximately(escalaOriginal.x, 0f)) return;
 
                 float factor = distanciaActual / distanciaInicial;
-                Vector3 nuevaEscala = escalaInicial * factor;
+                Vector3 nuevaEscala = escalaAlEmpezarGesto * factor;
 
-                // Aplicamos los límites a los tres ejes
-                nuevaEscala.x = Mathf.Clamp(nuevaEscala.x, escalaMinima, escalaMaxima);
-                nuevaEscala.y = Mathf.Clamp(nuevaEscala.y, escalaMinima, escalaMaxima);
-                nuevaEscala.z = Mathf.Clamp(nuevaEscala.z, escalaMinima, escalaMaxima);
+                float minX = escalaOriginal.x * multiplicadorMinimo;
+                float maxX = escalaOriginal.x * multiplicadorMaximo;
+                float factorFinal = Mathf.Clamp(nuevaEscala.x, minX, maxX) / escalaOriginal.x;
 
-                transform.localScale = nuevaEscala;
+                transform.localScale = escalaOriginal * factorFinal;
             }
+        }
+        else
+        {
+            escalando = false;
         }
     }
 }
